@@ -39,4 +39,6 @@ void                   enterSettingsMenu();
 extern const menuitem  rootSettingsMenu[];
 extern const menuitem *subSettingsMenus[];
 
+extern bool g_launchBadApple;
+
 #endif /* GUI_HPP_ */

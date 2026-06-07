@@ -49,6 +49,8 @@ static void displayScrollSpeed(void);
 static void displayReverseButtonTempChangeEnabled(void);
 static void displayReverseButtonSettings(void);
 static void displayPowerLimit(void);
+static void displayBadApple(void);
+static void enterBadAppleMode(void);
 
 #ifdef BLE_ENABLED
 static void displayBluetoothLE(void);
@@ -133,6 +135,8 @@ static void displayPowerSavingMenu(void);
 static void displayUIMenu(void);
 static void displayAdvancedMenu(void);
 
+bool g_launchBadApple = false;
+
 /*
  * Root Settings Menu
  *
@@ -199,6 +203,10 @@ static void displayAdvancedMenu(void);
  *
  */
 
+static void enterBadAppleMode(void) {
+  g_launchBadApple = true;
+}
+
 void noOpDisplay() {}
 /* vvv !!!DISABLE CLANG-FORMAT for menuitems initialization!!! vvv */
 
@@ -210,6 +218,7 @@ void noOpDisplay() {}
 
 const menuitem rootSettingsMenu[] {
   /*
+   * Bad Apple
    * Power Menu
    * Soldering Menu
    * Power Saving Menu
@@ -218,6 +227,8 @@ const menuitem rootSettingsMenu[] {
    * // Language
    * Exit
    */
+  /* Bad Apple */
+  {0, enterBadAppleMode, displayBadApple, nullptr, SettingsOptions::SettingsOptionsLength, SettingsItemIndex::NUM_ITEMS, 0},
 #if defined(POW_DC) || defined(POW_QC) || defined(POW_PD)
   /* Power */
   {0, nullptr, displayPowerMenu, nullptr, SettingsOptions::SettingsOptionsLength, SettingsItemIndex::NUM_ITEMS, 0},
@@ -1070,15 +1081,17 @@ static void displayMenu(size_t index) {
   OLED::drawArea(OLED_WIDTH - SETTINGS_ICON_WIDTH - 2, 0, SETTINGS_ICON_WIDTH, SETTINGS_ICON_HEIGHT, (&SettingsMenuIcons[index][(SETTINGS_ICON_WIDTH * (SETTINGS_ICON_HEIGHT / 8)) * currentFrame]));
 }
 
+static void displayBadApple(void)    { displayMenu(0); }
+
 #if defined(POW_DC) || defined(POW_QC) || defined(POW_PD)
-static void displayPowerMenu(void) { displayMenu(0); }
+static void displayPowerMenu(void) { displayMenu(1); }
 
 #endif /* POW_DC or POW_QC */
 
-static void displaySolderingMenu(void) { displayMenu(1); }
+static void displaySolderingMenu(void) { displayMenu(2); }
 
-static void displayPowerSavingMenu(void) { displayMenu(2); }
+static void displayPowerSavingMenu(void) { displayMenu(3); }
 
-static void displayUIMenu(void) { displayMenu(3); }
+static void displayUIMenu(void) { displayMenu(4); }
 
-static void displayAdvancedMenu(void) { displayMenu(4); }
+static void displayAdvancedMenu(void) { displayMenu(5); }

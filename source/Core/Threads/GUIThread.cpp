@@ -134,6 +134,9 @@ OperatingMode guiHandleDraw(void) {
       newMode = OperatingMode::Soldering;
     }
     break;
+  case OperatingMode::BadApple:
+    newMode = gui_BadApple(buttons, &context);
+    break;
   case OperatingMode::ThermalRunaway:
     /*TODO*/
     newMode = OperatingMode::HomeScreen;

@@ -181,6 +181,12 @@
   ],
   "menuGroups": [
     {
+      "id": "BadAppleMenu",
+      "maxLen": 5,
+      "maxLen2": 11,
+      "description": "Plays the Bad Apple music video."
+    },
+    {
       "id": "PowerMenu",
       "maxLen": 5,
       "maxLen2": 11,

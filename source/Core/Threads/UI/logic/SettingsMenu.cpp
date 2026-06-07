@@ -1,5 +1,6 @@
 #include "OperatingModes.h"
 #include "ScrollMessage.hpp"
+#include "settingsGUI.hpp"
 
 #define HELP_TEXT_TIMEOUT_TICKS (TICKS_SECOND * 3)
 /*
@@ -259,6 +260,10 @@ OperatingMode gui_SettingsMenu(const ButtonState buttons, guiContext *cxt) {
         // In a root menu, if its null handler we enter the menu
         if (currentMenu[currentScreen].incrementHandler != nullptr) {
           currentMenu[currentScreen].incrementHandler();
+          if (g_launchBadApple) {
+            g_launchBadApple = false;
+            return OperatingMode::BadApple;
+          }
         } else {
           (*subEntry) += 1;
           cxt->transitionMode = TransitionAnimation::Right;

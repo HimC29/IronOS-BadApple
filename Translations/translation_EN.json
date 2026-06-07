@@ -86,6 +86,10 @@
     "SettingBLEReadOnlyChar": "R"
   },
   "menuGroups": {
+    "BadAppleMenu": {
+      "displayText": "Bad\nApple",
+      "description": ""
+    },
     "PowerMenu": {
       "displayText": "Power\nsettings",
       "description": ""

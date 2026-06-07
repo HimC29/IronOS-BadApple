@@ -3,7 +3,12 @@
 [![Contributors](https://img.shields.io/github/contributors-anon/ralim/ironos?color=blue&style=flat)](https://github.com/Ralim/IronOS/graphs/contributors)
 [![Latest Release](https://img.shields.io/github/v/release/ralim/IronOS)](https://github.com/Ralim/IronOS/releases/latest)
 
-# IronOS - Open Source Flexible Firmware for Soldering Hardware
+# Bad Apple IronOS - Open Source Flexible Firmware for Soldering Hardware with Bad Apple MV feature
+
+> This is a fork of [Ralim's IronOS](https://github.com/Ralim/IronOS/)
+> This fork was only tested on the Pinecil V2.
+
+Click [here](https://www.youtube.com/watch?v=s_BbA-cH-H8) for a demo of the Bad Apple MV feature.
 
 _This repository was formerly known as TS100, it's the same great code. Just with more supported devices._
 
@@ -21,7 +26,21 @@ This project is considered feature complete for use on a daily basis, _so please
 
 _This firmware does **NOT** support the USB port while running for changing settings (this is done through the onscreen menu only). Custom logos are edited on a computer and flashed in the same manner as firmware._
 
+## Fork Notice
+
+This repository is a modified experimental fork of [IronOS](https://github.com/Ralim/IronOS/).
+
+It includes non-upstream features such as:
+- Bad Apple OLED animation mode
+- Custom frame rendering system
+- UI modifications in OperatingModes logic
+
+These features are not part of official IronOS and are maintained only in this fork.
+
 ## Supported Hardware
+
+> WARNING: This fork has only been tested on the Pinecil V2.  
+> Other devices are listed based on upstream IronOS support and may not have been tested with this fork.
 
 |     Device     | DC  | QC  | PD  | EPR\*\*\*\* | BLE | Tip Sense | Recommended Purchase |                  Notes                  |
 | :------------: | :-: | :-: | :-: | :-: | :-: | :-------: | :------------------: | :-------------------------------------: |
@@ -67,27 +86,6 @@ For notes on installation for your device, please refer to the flashing guide fo
 - [TS80 / TS80P](https://ralim.github.io/IronOS/Flashing/TS80%28P%29/)
 - [TS100](https://ralim.github.io/IronOS/Flashing/TS100)
 
-## Builds
-
-The links in the table below allow to download available builds directly:
-- current _Stable Release_ is **`v2.22`**;
-- _Development Build_ **dynamically** provides _**the latest successful build**_ from **`dev`** branch.
-
-|        Device         | Stable Release | Development Build |
-|:---------------------:|:--------------:|:-----------------:|
-| Pinecil  V1           | [Pinecil.zip](https://github.com/Ralim/IronOS/releases/download/v2.23/Pinecil.zip)                           | [Pinecil.zip](https://nightly.link/Ralim/IronOS/workflows/push/dev/Pinecil.zip)                           |
-| Pinecil  V1/multilang | [Pinecil_multi-lang.zip](https://github.com/Ralim/IronOS/releases/download/v2.23/Pinecil_multi-lang.zip)     | [Pinecil_multi-lang.zip](https://nightly.link/Ralim/IronOS/workflows/push/dev/Pinecil_multi-lang.zip)     |
-| Pinecil  V2           | [PinecilV2.zip](https://github.com/Ralim/IronOS/releases/download/v2.23/PinecilV2.zip)                       | [PinecilV2.zip](https://nightly.link/Ralim/IronOS/workflows/push/dev/Pinecilv2.zip)                       |
-| Pinecil  V2/multilang | [PinecilV2_multi-lang.zip](https://github.com/Ralim/IronOS/releases/download/v2.23/PinecilV2_multi-lang.zip) | [PinecilV2_multi-lang.zip](https://nightly.link/Ralim/IronOS/workflows/push/dev/Pinecilv2_multi-lang.zip) |
-| Miniware TS100        | [TS100.zip](https://github.com/Ralim/IronOS/releases/download/v2.23/TS100.zip)                               | [TS100.zip](https://nightly.link/Ralim/IronOS/workflows/push/dev/TS100.zip)                               |
-| Miniware TS101        | [TS101.zip](https://github.com/Ralim/IronOS/releases/download/v2.23/TS101.zip)                               | [TS101.zip](https://nightly.link/Ralim/IronOS/workflows/push/dev/TS101.zip)                               |
-| Miniware TS80         | [TS80.zip](https://github.com/Ralim/IronOS/releases/download/v2.23/TS80.zip)                                 | [TS80.zip](https://nightly.link/Ralim/IronOS/workflows/push/dev/TS80.zip)                                 |
-| Miniware TS80P        | [TS80P.zip](https://github.com/Ralim/IronOS/releases/download/v2.23/TS80P.zip)                               | [TS80P.zip](https://nightly.link/Ralim/IronOS/workflows/push/dev/TS80P.zip)                               |
-| Miniware MHP30        | [MHP30.zip](https://github.com/Ralim/IronOS/releases/download/v2.23/MHP30.zip)                               | [MHP30.zip](https://nightly.link/Ralim/IronOS/workflows/push/dev/MHP30.zip)                               |
-| Sequre   S60          | [S60.zip](https://github.com/Ralim/IronOS/releases/download/v2.23/S60.zip)                                   | [S60.zip](https://nightly.link/Ralim/IronOS/workflows/push/dev/S60.zip)                                   |
-| Sequre   S60P         | Not Released                                                                                                 | [S60P.zip](https://nightly.link/Ralim/IronOS/workflows/push/dev/S60P.zip)                                 |
-| Sequre   T55          | Not Released                                                                                                 | [T55.zip](https://nightly.link/Ralim/IronOS/workflows/push/dev/T55.zip)                                   |
-
 ## Key Features
 
 - PID style iron temperature control;
@@ -106,6 +104,7 @@ The links in the table below allow to download available builds directly:
 - (_TS80_/_TS80P_/_Pinecil_) power bank operating voltage is displayed;
 - [custom boot up logo support](https://ralim.github.io/IronOS/Logo/)[^bootlogo];
 - automatic LCD rotation based on the orientation;
+- lets you play the Bad Apple MV (only tested on Pinecil V2)
 - ... and many many other cool & hackable features![^changelog]
 
 [^bootlogo]:
@@ -159,6 +158,14 @@ To enable _Bluetooth_ back:
 
 [^ble]:
     This is related only to situations when a user restores default settings using menu, or when _IronOS_ update is taking place on a new device or on a device with a previous firmware version.
+
+## Play Bad Apple MV
+
+Navigate to the Settings menu and select **Bad Apple**.
+
+Controls:
+- `+/A` → Start / Pause / Resume playback
+- `-/B` → Exit back to menu
 
 ## Translations
 

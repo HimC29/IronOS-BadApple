@@ -39,6 +39,7 @@ enum class OperatingMode {
   TemperatureAdjust=7,  // Set point temperature adjustment
   UsbPDDebug=8,         // USB PD debugging information
   ThermalRunaway=9,     // Thermal Runaway warning state.
+  BadApple=15
 };
 
 enum class TransitionAnimation {
@@ -79,6 +80,8 @@ OperatingMode performCJCC(const ButtonState buttons, guiContext *cxt);          
 OperatingMode showDebugMenu(const ButtonState buttons, guiContext *cxt);            // Debugging values
 OperatingMode showPDDebug(const ButtonState buttons, guiContext *cxt);              // Debugging menu that shows PD adaptor info
 OperatingMode showWarnings(const ButtonState buttons, guiContext *cxt);             // Shows user warnings if required
+
+OperatingMode gui_BadApple(const ButtonState buttons, guiContext *cxt);
 
 // Common helpers
 int8_t getPowerSourceNumber(void); // Returns number ID of power source
